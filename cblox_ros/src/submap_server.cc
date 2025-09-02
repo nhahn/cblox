@@ -4,25 +4,25 @@ namespace cblox {
 
 template <>
 void SubmapServer<TsdfSubmap>::visualizeSlice(const SubmapID submap_id) const {
-  if (sdf_slice_pub_.getNumSubscribers() < 1) {
+  if (sdf_slice_pub_->get_subscription_count() < 1) {
     return;
   }
   if (!submap_collection_ptr_->exists(submap_id)) {
-    ROS_WARN("[CbloxServer] Submap %d does not exist.", submap_id);
+    RCLCPP_WARN(node_->get_logger(),"[CbloxServer] Submap %d does not exist.", submap_id);
     return;
   }
 
   if (verbose_) {
-    ROS_INFO("[CbloxServer] Visualizing TSDF slice of submap %d at height %.2f",
+    RCLCPP_INFO(node_->get_logger(),"[CbloxServer] Visualizing TSDF slice of submap %d at height %.2f",
              submap_id, slice_height_);
   }
 
-  visualization_msgs::MarkerArray marker_array;
-  visualization_msgs::Marker vertex_marker;
+  visualization_msgs::msg::MarkerArray marker_array;
+  visualization_msgs::msg::Marker vertex_marker;
   vertex_marker.header.frame_id = world_frame_;
   vertex_marker.ns = std::string("esdf_slice_") + std::to_string(submap_id);
   vertex_marker.ns = "esdf_slice";
-  vertex_marker.type = visualization_msgs::Marker::CUBE_LIST;
+  vertex_marker.type = visualization_msgs::msg::Marker::CUBE_LIST;
   Transformation pose =
       submap_collection_ptr_->getSubmapPtr(submap_id)->getPose();
   vertex_marker.pose.orientation.w = 1.0;
@@ -30,8 +30,8 @@ void SubmapServer<TsdfSubmap>::visualizeSlice(const SubmapID submap_id) const {
       submap_collection_ptr_->getActiveTsdfMapPtr()->voxel_size();
   vertex_marker.scale.y = vertex_marker.scale.x;
   vertex_marker.scale.z = vertex_marker.scale.x;
-  geometry_msgs::Point point_msg;
-  std_msgs::ColorRGBA color_msg;
+  geometry_msgs::msg::Point point_msg;
+  std_msgs::msg::ColorRGBA color_msg;
   color_msg.r = 0.0;
   color_msg.g = 0.0;
   color_msg.b = 0.0;
@@ -72,7 +72,7 @@ void SubmapServer<TsdfSubmap>::visualizeSlice(const SubmapID submap_id) const {
         vertex_marker.id =
             block_num +
             voxel_id * std::pow(10, std::round(std::log10(block_list.size())));
-        tf::pointEigenToMsg(position.cast<double>(), point_msg);
+        eigen_conversions::pointEigenToMsg(position.cast<double>(), point_msg);
 
         vertex_marker.points.push_back(point_msg);
         vertex_marker.colors.push_back(color_msg);
@@ -82,7 +82,7 @@ void SubmapServer<TsdfSubmap>::visualizeSlice(const SubmapID submap_id) const {
   }
 
   marker_array.markers.push_back(vertex_marker);
-  sdf_slice_pub_.publish(marker_array);
+  sdf_slice_pub_->publish(marker_array);
 }
 
 }  // namespace cblox

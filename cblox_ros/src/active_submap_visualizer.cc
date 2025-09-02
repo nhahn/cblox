@@ -9,13 +9,13 @@ void ActiveSubmapVisualizer::switchToSubmap(const SubmapID submap_id) {
   active_submap_id_ = submap_id;
   if (mesh_layers_.find(submap_id) == mesh_layers_.end()) {
     if (verbose_) {
-      ROS_INFO_STREAM("Creating mesh layer for submap id: " << submap_id);
+      //ROS_INFO_STREAM("Creating mesh layer for submap id: " << submap_id);
     }
     createMeshLayer();
     updateIntegrator();
   } else {
     if (verbose_) {
-      ROS_INFO_STREAM("Recovering mesh layer for submap id: " << submap_id);
+      //ROS_INFO_STREAM("Recovering mesh layer for submap id: " << submap_id);
     }
     recoverMeshLayer();
     updateIntegrator();
@@ -104,7 +104,7 @@ MeshLayer::Ptr ActiveSubmapVisualizer::getDisplayMeshLayer() {
 }
 
 void ActiveSubmapVisualizer::getDisplayMesh(
-    visualization_msgs::Marker* marker_ptr) {
+    visualization_msgs::msg::Marker* marker_ptr) {
   CHECK_NOTNULL(marker_ptr);
   // Getting the mesh layer
   std::shared_ptr<MeshLayer> mesh_layer_ptr = getDisplayMeshLayer();
@@ -114,7 +114,7 @@ void ActiveSubmapVisualizer::getDisplayMesh(
   marker_ptr->id = active_submap_id_;
   // Setting opacity of marker
   marker_ptr->color.a = opacity_;
-  for (std_msgs::ColorRGBA& color : marker_ptr->colors) {
+  for (std_msgs::msg::ColorRGBA& color : marker_ptr->colors) {
     color.a = opacity_;
   }
 }

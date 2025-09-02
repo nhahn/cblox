@@ -1,34 +1,53 @@
-cmake_minimum_required(VERSION 2.8.0)
+cmake_minimum_required(VERSION 3.15)
 project(cblox)
 
-add_definitions(-std=c++14)
+set(CMAKE_CXX_STANDARD 14)
+add_definitions(-Wall -Wextra)
 
-find_package(catkin_simple REQUIRED)
-catkin_simple(ALL_DEPS_REQUIRED)
+set(AMENT_ENABLE_TESTING 0)
+set(CMAKE_MACOSX_RPATH 0)
 
-# Mark these as system deps to supress warnings.
-include_directories(SYSTEM ${catkin_INCLUDE_DIRS})
+# Load necessary ROS 2 packages
+find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_auto REQUIRED)
+find_package(Protobuf REQUIRED)
+find_package(Eigen3 REQUIRED)
+find_package(glog REQUIRED)
+
+ament_auto_find_build_dependencies()
 
 ############
 # PROTOBUF #
 ############
-# Taken from voxblox
-set(PROTO_DEFNS proto/cblox/QuatTransformation.proto
-                proto/cblox/Submap.proto
-                proto/cblox/SubmapCollection.proto)
-set(BASE_PATH "proto")
 set(PROTOBUF_COMPILE_PYTHON true)
 
-PROTOBUF_CATKIN_GENERATE_CPP2(${BASE_PATH} PROTO_SRCS PROTO_HDRS ${PROTO_DEFNS})
+set(PROTO_FILES
+    proto/cblox/QuatTransformation.proto
+    proto/cblox/Submap.proto
+    proto/cblox/SubmapCollection.proto
+)
 
+# Generate C++ headers from .proto files
+ament_auto_add_library(${PROJECT_NAME}_proto SHARED
+  ${PROTO_FILES}
+)
+protobuf_generate(TARGET ${PROJECT_NAME}_proto
+                  IMPORT_DIRS proto)
+
+target_include_directories(${PROJECT_NAME}_proto PUBLIC  
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>  
+  $<INSTALL_INTERFACE:include> 
+)
 #############
 # LIBRARIES #
 #############
-cs_add_library(${PROJECT_NAME}_proto
-  ${PROTO_SRCS}
+
+include_directories(
+  include
+  ${EIGEN3_INCLUDE_DIRS}
 )
 
-cs_add_library(${PROJECT_NAME}_lib
+ament_auto_add_library(${PROJECT_NAME}_lib SHARED
   src/core/tsdf_submap.cpp
   src/core/tsdf_esdf_submap.cpp
   src/integrator/tsdf_submap_collection_integrator.cpp
@@ -36,10 +55,31 @@ cs_add_library(${PROJECT_NAME}_lib
   src/mesh/submap_mesher.cpp
   src/io/transformation_io.cpp
 )
-target_link_libraries(${PROJECT_NAME}_lib ${PROJECT_NAME}_proto)
+
+target_include_directories(${PROJECT_NAME}_lib PUBLIC  
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>  
+  $<INSTALL_INTERFACE:include> 
+)
+
+target_link_libraries(${PROJECT_NAME}_lib 
+  ${PROJECT_NAME}_proto
+  glog::glog
+)
 
 ##########
 # EXPORT #
 ##########
-cs_install()
-cs_export(INCLUDE_DIRS ${CATKIN_DEVEL_PREFIX}/include)
+
+install(
+    DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/cblox
+    DESTINATION include
+)
+
+ament_export_dependencies(ament_cmake)
+ament_export_include_directories(include)
+ament_export_libraries(
+  ${PROJECT_NAME}_proto
+  ${PROJECT_NAME}_lib
+  ${Protobuf_LIBRARIES}
+)
+ament_auto_package()

@@ -63,8 +63,8 @@ using namespace voxblox::timing;
 }  // namespace cblox
 
 // Linking common Eigen stuff to floating point
-namespace Eigen {
-typedef Matrix<cblox::FloatingPoint, 3, 1> Vector3;
-}  // namespace Eigen
+// namespace Eigen {
+// typedef Matrix<cblox::FloatingPoint, 3, 1> Vector3;
+// }  // namespace Eigen
 
 #endif  // CBLOX_CORE_COMMON_H_

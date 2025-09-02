@@ -1,7 +1,6 @@
-#ifndef CBLOX_ROS_POINTCLOUD_CONVERSIONS_H_
-#define CBLOX_ROS_POINTCLOUD_CONVERSIONS_H_
+#pragma once
 
-#include <sensor_msgs/PointCloud2.h>
+#include <sensor_msgs/msg/point_cloud2.h>
 
 #include <cblox/core/common.h>
 #include <voxblox/utils/color_maps.h>
@@ -11,7 +10,7 @@ namespace cblox {
 // Convert the PCL pointcloud into our awesome format.
 inline void convertPointcloudMsg(
     const voxblox::ColorMap& color_map,
-    const sensor_msgs::PointCloud2::Ptr& pointcloud_msg,
+    const sensor_msgs::msg::PointCloud2::SharedPtr& pointcloud_msg,
     Pointcloud* points_C_ptr, Colors* colors_ptr) {
   CHECK(pointcloud_msg);
   CHECK_NOTNULL(points_C_ptr);
@@ -21,7 +20,7 @@ inline void convertPointcloudMsg(
   bool color_pointcloud = false;
   for (size_t d = 0; d < pointcloud_msg->fields.size(); ++d) {
     if (pointcloud_msg->fields[d].name == std::string("rgb")) {
-      pointcloud_msg->fields[d].datatype = sensor_msgs::PointField::FLOAT32;
+      pointcloud_msg->fields[d].datatype = sensor_msgs::msg::PointField::FLOAT32;
       color_pointcloud = true;
     }
   }
@@ -71,5 +70,3 @@ inline void convertPointcloudMsg(
 }
 
 }  // namespace cblox
-
-#endif  // CBLOX_ROS_POINTCLOUD_CONVERSIONS_H_

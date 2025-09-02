@@ -1,18 +1,20 @@
 #include <cblox_ros/submap_server.h>
 #include <glog/logging.h>
-#include <ros/ros.h>
 
-int main(int argc, char** argv) {
-  ros::init(argc, argv, "cblox");
-  google::InitGoogleLogging(argv[0]);
-  google::ParseCommandLineFlags(&argc, &argv, false);
-  google::InstallFailureSignalHandler();
-  ros::NodeHandle nh;
-  ros::NodeHandle nh_private("~");
+namespace cblox {
+  class ESDFSubmapServerNode : public rclcpp::Node
+  {
+    public:
+      std::shared_ptr<cblox::SubmapServer<cblox::TsdfEsdfSubmap>> server;
+      ESDFSubmapServerNode(rclcpp::NodeOptions ops) : Node("esdf_submap_server", ops.start_parameter_event_publisher(false).start_parameter_services(false))
+      {
+        google::InitGoogleLogging(get_name());
+        google::InstallFailureSignalHandler();
+        server = std::make_shared<cblox::SubmapServer<cblox::TsdfEsdfSubmap>>(this);
+      }
+  };
+};
 
-  cblox::SubmapServer<cblox::TsdfEsdfSubmap> node(nh, nh_private);
+#include "rclcpp_components/register_node_macro.hpp"
 
-  ros::MultiThreadedSpinner spinner;
-  spinner.spin();
-  return 0;
-}
+RCLCPP_COMPONENTS_REGISTER_NODE(cblox::ESDFSubmapServerNode)

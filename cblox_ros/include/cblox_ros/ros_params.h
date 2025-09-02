@@ -1,10 +1,9 @@
-#ifndef CBLOX_ROS_ROS_PARAMS_H_
-#define CBLOX_ROS_ROS_PARAMS_H_
+#pragma once
 
-#include <ros/node_handle.h>
+#include <rclcpp/rclcpp.hpp>
 
 #include <voxblox/integrator/tsdf_integrator.h>
-#include <voxblox_ros/ros_params.h>
+#include <voxblox_ros/ros_parameters.hpp>
 
 #include "cblox/core/tsdf_esdf_submap.h"
 #include "cblox/core/tsdf_submap.h"
@@ -12,10 +11,11 @@
 namespace cblox {
 
 inline voxblox::TsdfIntegratorType getTsdfIntegratorTypeFromRosParam(
-    const ros::NodeHandle& nh_private) {
+    rclcpp::Node * node) {
   voxblox::TsdfIntegratorType tsdf_integrator_type;
   std::string integrator_type_str("merged");
-  nh_private.param("method", integrator_type_str, integrator_type_str);
+  node->declare_parameter("method", "merged");
+  node->get_parameter("method", integrator_type_str);
   int integrator_type_idx = 1;
   bool valid_flag = false;
   for (const std::string& valid_integrator_type_name :
@@ -36,20 +36,17 @@ inline voxblox::TsdfIntegratorType getTsdfIntegratorTypeFromRosParam(
 }
 
 template <typename SubmapType>
-inline typename SubmapType::Config getSubmapConfigFromRosParam(
-    const ros::NodeHandle& nh_private) {
-  auto tsdf_map_config = voxblox::getTsdfMapConfigFromRosParam(nh_private);
+inline typename SubmapType::Config getSubmapConfigFromRosParam(rclcpp::Node * node) {
+  auto tsdf_map_config = voxblox::getTsdfMapConfigFromRosParam(node);
   return typename SubmapType::Config(tsdf_map_config);
 }
 
 template <>
 inline typename TsdfEsdfSubmap::Config
-getSubmapConfigFromRosParam<TsdfEsdfSubmap>(const ros::NodeHandle& nh_private) {
-  auto tsdf_map_config = voxblox::getTsdfMapConfigFromRosParam(nh_private);
-  auto esdf_map_config = voxblox::getEsdfMapConfigFromRosParam(nh_private);
+getSubmapConfigFromRosParam<TsdfEsdfSubmap>(rclcpp::Node * node) {
+  auto tsdf_map_config = voxblox::getTsdfMapConfigFromRosParam(node);
+  auto esdf_map_config = voxblox::getEsdfMapConfigFromRosParam(node);
   return TsdfEsdfSubmap::Config(tsdf_map_config, esdf_map_config);
 }
 
 }  // namespace cblox
-
-#endif  // CBLOX_ROS_ROS_PARAMS_H_

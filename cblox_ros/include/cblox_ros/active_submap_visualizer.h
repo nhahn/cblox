@@ -1,9 +1,8 @@
-#ifndef CBLOX_ROS_ACTIVE_SUBMAP_VISUALIZER_H_
-#define CBLOX_ROS_ACTIVE_SUBMAP_VISUALIZER_H_
+#pragma once
 
 #include <memory>
 
-#include <visualization_msgs/Marker.h>
+#include <visualization_msgs/msg/marker.h>
 
 #include <voxblox/mesh/mesh_integrator.h>
 #include <voxblox/mesh/mesh_layer.h>
@@ -40,7 +39,7 @@ class ActiveSubmapVisualizer {
 
   void updateMeshLayer();
 
-  void getDisplayMesh(visualization_msgs::Marker* marker_ptr);
+  void getDisplayMesh(visualization_msgs::msg::Marker* marker_ptr);
   MeshLayer::Ptr getDisplayMeshLayer();
 
   void setVerbose(const bool& verbose) { verbose_ = verbose; }
@@ -85,5 +84,3 @@ class ActiveSubmapVisualizer {
 };
 
 }  // namespace cblox
-
-#endif  // CBLOX_ROS_ACTIVE_SUBMAP_VISUALIZER_H_

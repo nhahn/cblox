@@ -13,8 +13,9 @@ void TsdfSubmapCollectionIntegrator::integratePointCloud(
   // NOTE(alexmilane): T_S_C - Transformation between Camera frame (C) and
   //                           the submap base frame (S).
   const Transformation T_S_C = getSubmapRelativePose(T_G_C);
+  voxblox::Traversability traversability_values;
   // Passing data to the tsdf integrator
-  tsdf_integrator_->integratePointCloud(T_S_C, points_C, colors);
+  tsdf_integrator_->integratePointCloud(T_S_C, points_C, colors, traversability_values);
 }
 
 void TsdfSubmapCollectionIntegrator::switchToActiveSubmap() {

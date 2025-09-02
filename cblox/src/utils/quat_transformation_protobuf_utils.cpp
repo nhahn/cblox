@@ -6,7 +6,7 @@ namespace conversions {
 void transformKindrToProto(const Transformation& transformation,
                            QuatTransformationProto* quat_transformation_proto) {
   CHECK_NOTNULL(quat_transformation_proto);
-  Eigen::Vector3 t = transformation.getPosition();
+  Eigen::Vector3<float> t = transformation.getPosition();
   Quaternion q = transformation.getRotation();
   quat_transformation_proto->set_tx(t.x());
   quat_transformation_proto->set_ty(t.y());
@@ -21,7 +21,7 @@ void transformProtoToKindr(
     const QuatTransformationProto& quat_transformation_proto,
     Transformation* transformation) {
   CHECK_NOTNULL(transformation);
-  Eigen::Vector3 t(quat_transformation_proto.tx(),
+  Eigen::Vector3<float> t(quat_transformation_proto.tx(),
                    quat_transformation_proto.ty(),
                    quat_transformation_proto.tz());
   Quaternion q(quat_transformation_proto.qw(), quat_transformation_proto.qx(),

@@ -67,7 +67,7 @@ TsdfEsdfSubmap::Ptr TsdfEsdfSubmap::LoadFromStream(
   conversions::transformProtoToKindr(transformation_proto, &T_M_S);
 
   LOG(INFO) << "Submap id: " << submap_proto.id();
-  Eigen::Vector3 t = T_M_S.getPosition();
+  Eigen::Vector3<float> t = T_M_S.getPosition();
   Quaternion q = T_M_S.getRotation();
   LOG(INFO) << "[ " << t.x() << ", " << t.y() << ", " << t.z() << ", " << q.w()
             << ", " << q.x() << ", " << q.y() << ", " << q.z() << " ]";

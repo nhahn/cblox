@@ -1,7 +1,6 @@
-#ifndef CBLOX_ROS_TRAJECTORY_VISUALIZER_H_
-#define CBLOX_ROS_TRAJECTORY_VISUALIZER_H_
+#pragma once
 
-#include <nav_msgs/Path.h>
+#include <nav_msgs/msg/path.hpp>
 
 #include <cblox/core/common.h>
 
@@ -20,7 +19,7 @@ class TrajectoryVisualizer {
   void addPose(const Transformation& T_G_C) { T_G_C_array_.push_back(T_G_C); }
 
   // Gets the trajectory as a message for visualization
-  void getTrajectoryMsg(nav_msgs::Path* path_msg_ptr) const;
+  void getTrajectoryMsg(nav_msgs::msg::Path* path_msg_ptr) const;
 
  private:
   // The vector of trajectory poses
@@ -30,5 +29,3 @@ class TrajectoryVisualizer {
 };
 
 }  // namespace cblox
-
-#endif  // CBLOX_ROS_TRAJECTORY_VISUALIZER_H_
