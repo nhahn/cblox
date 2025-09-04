@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.15)
 project(cblox)
 
 set(CMAKE_CXX_STANDARD 14)
-add_definitions(-Wall -Wextra)
+add_definitions(-Wall -Wextra -fPIC)
 
 set(AMENT_ENABLE_TESTING 0)
 set(CMAKE_MACOSX_RPATH 0)

@@ -19,8 +19,6 @@
   <depend>cblox_msgs</depend>
   <depend>cblox</depend>
   <depend>rclcpp_components</depend>
-  <depend>cmake_modules</depend>
-  <depend>glog_catkin</depend>
   <depend>minkindr</depend>
   <depend>rclcpp</depend>
   <depend>sensor_msgs</depend>

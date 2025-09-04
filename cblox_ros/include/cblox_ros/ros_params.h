@@ -14,8 +14,8 @@ inline voxblox::TsdfIntegratorType getTsdfIntegratorTypeFromRosParam(
     rclcpp::Node * node) {
   voxblox::TsdfIntegratorType tsdf_integrator_type;
   std::string integrator_type_str("merged");
-  node->declare_parameter("method", "merged");
-  node->get_parameter("method", integrator_type_str);
+  node->declare_parameter("voxblox.method", "merged");
+  node->get_parameter("voxblox.method", integrator_type_str);
   int integrator_type_idx = 1;
   bool valid_flag = false;
   for (const std::string& valid_integrator_type_name :

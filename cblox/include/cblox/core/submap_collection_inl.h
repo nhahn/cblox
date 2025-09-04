@@ -74,6 +74,7 @@ SubmapID SubmapCollection<SubmapType>::createNewSubmap(
     new_ID = id_to_submap_.rbegin()->first + 1;
   }
   createNewSubmap(T_G_S, new_ID);
+  active_submap_id_ = new_ID;
   return new_ID;
 }
 
